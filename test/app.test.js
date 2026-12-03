@@ -21,3 +21,22 @@ test('GET / returns the Hello Cloud machine information', async (t) => {
   assert.ok(Number.isInteger(body.uptimeSec) && body.uptimeSec >= 0);
   assert.equal(new Date(body.time).toISOString(), body.time);
 });
+
+const request = require('supertest');
+
+test('GET /notes rejects requests without a token', async () => {
+  const response = await request(require('../src/app')).get('/notes');
+  assert.equal(response.status, 401);
+});
+
+test('POST /auth/login rejects a non-string email', async () => {
+  const response = await request(require('../src/app'))
+    .post('/auth/login')
+    .send({ email: 123, password: 'test-password' });
+  assert.equal(response.status, 401);
+});
+
+test('GET / includes the Helmet content type header', async () => {
+  const response = await request(require('../src/app')).get('/');
+  assert.equal(response.headers['x-content-type-options'], 'nosniff');
+});
