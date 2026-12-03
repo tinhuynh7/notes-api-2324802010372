@@ -9,7 +9,7 @@ test('GET / returns the Hello Cloud machine information', async (t) => {
   await once(server, 'listening');
 
   const response = await fetch(`http://127.0.0.1:${server.address().port}/`);
-  assert.equal(response.status, 201);
+  assert.equal(response.status, 200);
   assert.match(response.headers.get('content-type'), /application\/json/);
 
   const body = await response.json();
